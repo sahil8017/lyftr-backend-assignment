@@ -350,7 +350,7 @@ docker compose down -v
 
 This project was developed with:
 - **IDE**: VSCode with Python extension
-- **AI Assistance**: Claude AI (Anthropic) for code review and improvements
+- **AI Assistance**: Claude AI (Anthropic), ChatGPT, Gemini, and Cursor Composer for code generation, debugging, and improvements
 - **Testing**: Manual testing with curl and automated pytest suite
 
 ---

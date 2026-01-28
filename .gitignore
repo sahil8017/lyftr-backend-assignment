@@ -1,0 +1,21 @@
+# Security (NEVER commit these)
+.env
+
+# Database (Reviewers will generate their own)
+*.db
+*.sqlite3
+/data
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+venv/
+env/
+.venv/
+
+# IDE settings (Optional but good practice)
+.vscode/
+.idea/

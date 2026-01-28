@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lyftr-webhook-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist SQLite database across container restarts
+      # Maps ./data on host to /data in container
+      - ./data:/data
+    environment:
+      # Required: HMAC secret for webhook signature verification
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      # Database configuration (SQLite file in /data volume)
+      - DATABASE_URL=sqlite:////data/app.db
+      # Logging level (DEBUG/INFO/WARNING/ERROR)
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health/ready')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
